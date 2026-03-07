@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { defineMigrator } from './configure.js';
+import { defineMigrator } from './configure';
 
 type V1 = { version: 'v1'; name: string };
 type V2 = { version: 'v2'; name: string; age: number };

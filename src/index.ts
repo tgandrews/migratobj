@@ -1,1 +1,1 @@
-export { defineMigrator } from './configure.js';
+export { defineMigrator } from './configure';

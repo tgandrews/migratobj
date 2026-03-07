@@ -1,4 +1,4 @@
-import type { MigrationMap, Last } from './types.js';
+import type { MigrationMap, Last } from './types';
 
 type LatestVersion<Versions extends readonly string[], TypeMap extends Record<string, unknown>> =
   Last<Versions> & keyof TypeMap;
