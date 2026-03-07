@@ -17,7 +17,7 @@
     "build": "tsup",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:types": "vitest typecheck"
+    "test:types": "vitest --typecheck.only"
   },
   "packageManager": "pnpm@10.30.3",
   "devDependencies": {
