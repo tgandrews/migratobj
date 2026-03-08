@@ -1,5 +1,9 @@
 import type { MigrationMap, Last } from './types';
 
+// The `& keyof TypeMap` intersection is required to satisfy TypeScript's index
+// access check when using this type as a key into TypeMap. Last<Versions> is
+// already guaranteed to extend keyof TypeMap by the Versions constraint, but
+// TS can't narrow that without the explicit intersection.
 type LatestVersion<Versions extends readonly string[], TypeMap extends Record<string, unknown>> =
   Last<Versions> & keyof TypeMap;
 
