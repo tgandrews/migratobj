@@ -1,6 +1,6 @@
 {
   "name": "migratobj",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Type-safe JavaScript object migration across versions",
   "license": "MIT",
   "type": "module",
