@@ -11,7 +11,7 @@ describe('type tests', () => {
   it('migrate return type is the latest version type', () => {
     const { migrate } = defineMigrator<TypeMap>()({
       versions: ['v1', 'v2', 'v3'] as const,
-      getVersion: (obj) => (obj as { version: string }).version as 'v1' | 'v2' | 'v3',
+      getVersion: (obj) => obj.version,
       migrations: {
         'v1->v2': (obj) => ({ ...obj, version: 'v2' as const, age: 0 }),
         'v2->v3': (obj) => ({ version: 'v3' as const, fullName: obj.name, age: obj.age }),
@@ -24,7 +24,7 @@ describe('type tests', () => {
   it('migration function receives correctly typed input', () => {
     defineMigrator<TypeMap>()({
       versions: ['v1', 'v2', 'v3'] as const,
-      getVersion: (obj) => (obj as { version: string }).version as 'v1' | 'v2' | 'v3',
+      getVersion: (obj) => obj.version,
       migrations: {
         'v1->v2': (obj) => {
           expectTypeOf(obj).toEqualTypeOf<V1>();
@@ -41,7 +41,7 @@ describe('type tests', () => {
   it('missing migration key is a compile error', () => {
     defineMigrator<TypeMap>()({
       versions: ['v1', 'v2', 'v3'] as const,
-      getVersion: (obj) => (obj as { version: string }).version as 'v1' | 'v2' | 'v3',
+      getVersion: (obj) => obj.version,
       // @ts-expect-error — 'v2->v3' is missing
       migrations: {
         'v1->v2': (obj) => ({ ...obj, version: 'v2' as const, age: 0 }),
@@ -52,7 +52,7 @@ describe('type tests', () => {
   it('extra/unknown migration key is a compile error (covers downgrades and skips)', () => {
     defineMigrator<TypeMap>()({
       versions: ['v1', 'v2', 'v3'] as const,
-      getVersion: (obj) => (obj as { version: string }).version as 'v1' | 'v2' | 'v3',
+      getVersion: (obj) => obj.version,
       migrations: {
         'v1->v2': (obj) => ({ ...obj, version: 'v2' as const, age: 0 }),
         'v2->v3': (obj) => ({ version: 'v3' as const, fullName: obj.name, age: obj.age }),
@@ -65,7 +65,7 @@ describe('type tests', () => {
   it('skip migration key is a compile error', () => {
     defineMigrator<TypeMap>()({
       versions: ['v1', 'v2', 'v3'] as const,
-      getVersion: (obj) => (obj as { version: string }).version as 'v1' | 'v2' | 'v3',
+      getVersion: (obj) => obj.version,
       migrations: {
         'v1->v2': (obj) => ({ ...obj, version: 'v2' as const, age: 0 }),
         'v2->v3': (obj) => ({ version: 'v3' as const, fullName: obj.name, age: obj.age }),

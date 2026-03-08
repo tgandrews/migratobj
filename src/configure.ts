@@ -9,7 +9,7 @@ export function defineMigrator<TypeMap extends Record<string, unknown>>() {
     Migrations extends MigrationMap<Versions, TypeMap>,
   >(config: {
     versions: Versions;
-    getVersion: (obj: unknown) => Versions[number];
+    getVersion: (obj: TypeMap[Versions[number]]) => Versions[number];
     migrations: Migrations & Record<Exclude<keyof Migrations, keyof MigrationMap<Versions, TypeMap>>, never>;
   }): {
     migrate: (obj: TypeMap[Versions[number]]) => TypeMap[LatestVersion<Versions, TypeMap>];

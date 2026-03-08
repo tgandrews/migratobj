@@ -9,7 +9,7 @@ type TypeMap = { v1: V1; v2: V2; v3: V3 };
 
 const { migrate } = defineMigrator<TypeMap>()({
   versions: ['v1', 'v2', 'v3'] as const,
-  getVersion: (obj) => (obj as { version: string }).version as 'v1' | 'v2' | 'v3',
+  getVersion: (obj) => obj.version,
   migrations: {
     'v1->v2': (obj) => ({ ...obj, version: 'v2' as const, age: 0 }),
     'v2->v3': (obj) => ({ version: 'v3' as const, fullName: obj.name, age: obj.age }),
