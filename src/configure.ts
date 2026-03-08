@@ -22,7 +22,7 @@ export function defineMigrator<TypeMap extends Record<string, unknown>>() {
       const version = config.getVersion(obj);
       const startIndex = config.versions.indexOf(version);
       if (startIndex === -1) {
-        throw new Error(`Unknown version: "${String(version)}"`);
+        throw new Error(`Unknown version: "${version}"`);
       }
       let current: unknown = obj;
       for (let i = startIndex; i < config.versions.length - 1; i++) {
